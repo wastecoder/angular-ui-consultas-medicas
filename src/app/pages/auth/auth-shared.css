@@ -220,7 +220,7 @@
   text-decoration: underline;
 }
 
-@media (max-width: 500px) {
+@media (max-width: 600px) {
   .auth-card {
     padding: 32px 24px;
     border-radius: 12px;

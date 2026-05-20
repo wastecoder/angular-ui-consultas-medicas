@@ -273,13 +273,10 @@
 .badge.pending { background-color: rgba(255, 152, 0, 0.15); color: var(--color-warning); border: 1px solid rgba(255, 152, 0, 0.4); }
 
 /* ---------- Responsivo ---------- */
-@media (max-width: 720px) {
+@media (max-width: 600px) {
   .actions-grid { grid-template-columns: 1fr; }
   .next-card { flex-direction: column; }
   .next-card .date-block { align-self: flex-start; }
-}
-
-@media (max-width: 480px) {
   .page { padding: 24px 14px; }
   .greeting h1 { font-size: 1.4rem; }
   .next-card h2 { font-size: 1.2rem; }

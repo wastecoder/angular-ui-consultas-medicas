@@ -24,6 +24,13 @@
   --color-error: #F44336;
 }
 
+    /* Breakpoints responsivos — padrão do projeto
+   Sempre usar estes três valores em `@media (max-width: ...)`:
+     - 600px  → celular
+     - 900px  → tablet / telas médias
+     - 1200px → desktop largo (reflow de grids amplos: KPIs, section-body) */
+
+
     /* Estilização geral*/
 html, body {
   background-color: var(--bg-page);
@@ -591,9 +598,21 @@ mat-dialog-actions {
   cursor: not-allowed;
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1200px) {
   .dash-periodo-form {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile: reduz paddings grandes das páginas/containers */
+@media (max-width: 600px) {
+  .list-page {
+    padding: 16px;
+  }
+
+  .page-container {
+    padding-left: 20px;
+    padding-right: 20px;
   }
 }
 

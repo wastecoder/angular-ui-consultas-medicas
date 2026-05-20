@@ -1,12 +1,13 @@
 .logout-container {
-  width: 380px;
-  height: 380px;
+  width: min(380px, calc(100vw - 32px));
+  min-height: 380px;
   background-color: var(--bg-elevated);
   box-shadow: 0 0 35px rgba(0, 0, 0, 0.10);
 }
 
 .logout-inner {
-  width: 280px;
+  width: 100%;
+  max-width: 280px;
   text-align: center;
 }
 

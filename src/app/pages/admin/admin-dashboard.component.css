@@ -140,7 +140,7 @@
 }
 
 /* ---------- Responsivo ---------- */
-@media (max-width: 960px) {
+@media (max-width: 900px) {
   .content-grid { grid-template-columns: 1fr; }
 }
 

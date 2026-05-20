@@ -99,7 +99,7 @@
   background-color: var(--bg-card);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .landing-features {
     grid-template-columns: 1fr;
   }

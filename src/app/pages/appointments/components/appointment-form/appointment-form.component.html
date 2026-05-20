@@ -12,7 +12,7 @@
 
         <div class="row">
           <!-- Data -->
-          <div class="col-6">
+          <div class="col-sm-6">
             <mat-form-field appearance="outline" class="w-100 form-field">
               <mat-label>Data do atendimento</mat-label>
               <input
@@ -37,7 +37,7 @@
           </div>
 
           <!-- Horário -->
-          <div class="col-6">
+          <div class="col-sm-6">
             <mat-form-field appearance="outline" class="w-100 form-field">
               <mat-label>Horário</mat-label>
               <input
@@ -67,7 +67,7 @@
 
         <div class="row">
           <!-- Duração -->
-          <div class="col-6">
+          <div class="col-sm-6">
             <mat-form-field appearance="outline" class="w-100 form-field">
               <mat-label>Duração</mat-label>
               <mat-select formControlName="duracaoEmMinutos">
@@ -85,7 +85,7 @@
           </div>
 
           <!-- Preço -->
-          <div class="col-6">
+          <div class="col-sm-6">
             <mat-form-field appearance="outline" class="w-100 form-field">
               <mat-label>Preço</mat-label>
               <input
@@ -115,7 +115,7 @@
         <legend>Participantes</legend>
 
         <div class="row">
-          <div class="col-6">
+          <div class="col-sm-6">
             @if (medicoFixo) {
               <mat-form-field appearance="outline" class="w-100 form-field">
                 <mat-label>Médico</mat-label>
@@ -134,7 +134,7 @@
               ></app-person-autocomplete>
             }
           </div>
-          <div class="col-6">
+          <div class="col-sm-6">
             @if (pacienteFixo) {
               <mat-form-field appearance="outline" class="w-100 form-field">
                 <mat-label>Paciente</mat-label>

@@ -309,7 +309,7 @@
 .shortcut-list a svg { color: var(--color-primary); }
 
 /* ---------- Responsivo ---------- */
-@media (max-width: 960px) {
+@media (max-width: 900px) {
   .main-grid { grid-template-columns: 1fr; }
 }
 
