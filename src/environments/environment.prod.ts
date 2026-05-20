@@ -1,4 +1,6 @@
-const apiHost = 'https://TODO-definir-host-de-producao'; // TODO: definir quando o item 30 (deploy) for executado
+// Placeholder: troque pela URL real do back-end Spring antes de publicar.
+// Passo-a-passo e detalhes de deploy estao em DEPLOY.md (raiz do projeto).
+const apiHost = 'https://api.SEU-DOMINIO.com';
 const apiPort = '';
 
 export const environment = {

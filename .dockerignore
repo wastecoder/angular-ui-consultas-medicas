@@ -1,0 +1,14 @@
+node_modules
+dist
+.angular
+.git
+.github
+coverage
+test-results
+playwright-report
+blob-report
+playwright/.cache
+e2e
+*.log
+.DS_Store
+Thumbs.db

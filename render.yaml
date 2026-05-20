@@ -1,0 +1,15 @@
+# Blueprint de deploy do Render (https://render.com/docs/blueprint-spec).
+# Hospeda o front Angular como Static Site. O build e a pasta de saida sao
+# os mesmos usados por Vercel/Docker; aqui so muda o fallback de SPA.
+services:
+  - type: web
+    name: angular-consultas-medicas
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist/angular-consultas-medicas/browser
+    # Reescreve qualquer path desconhecido para o index.html — necessario
+    # porque as rotas Angular usam lazy loading (sem isso, abrir /doctors da 404).
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
