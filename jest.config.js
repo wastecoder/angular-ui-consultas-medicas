@@ -4,6 +4,10 @@
 // ambiente de testes do Angular e mocka imports de imagem. Aqui só
 // acrescentamos o que falta: os path aliases do tsconfig.json.
 module.exports = {
+  // O Jest só procura testes dentro de src/ — assim ele nunca tenta rodar os
+  // testes E2E do Playwright (pasta e2e/), que usam outro runner.
+  roots: ['<rootDir>/src'],
+
   // Espelha os path aliases do tsconfig.json para o Jest resolver os imports.
   moduleNameMapper: {
     '^@pages/(.*)$': '<rootDir>/src/app/pages/$1',
