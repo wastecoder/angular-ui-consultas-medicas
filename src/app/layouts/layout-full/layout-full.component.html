@@ -1,12 +1,18 @@
+<a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+
 @if (isLoggedIn()) {
   <app-navbar></app-navbar>
 }
 
 @if (loading.isLoading()) {
-  <mat-progress-bar mode="indeterminate" class="global-loading"></mat-progress-bar>
+  <mat-progress-bar
+    mode="indeterminate"
+    class="global-loading"
+    aria-label="Carregando"
+  ></mat-progress-bar>
 }
 
-<main>
+<main id="conteudo-principal" tabindex="-1">
   <router-outlet></router-outlet>
 </main>
 

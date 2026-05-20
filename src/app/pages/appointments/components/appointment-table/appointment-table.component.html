@@ -1,6 +1,7 @@
 <div class="table-responsive">
   <table mat-table
          [dataSource]="consultas"
+         aria-label="Lista de consultas"
          matSort
          [matSortActive]="sortActive"
          [matSortDirection]="sortDirection"
@@ -13,7 +14,7 @@
       <th mat-header-cell *matHeaderCellDef mat-sort-header class="colw-12">
         Data
         @if (sortActive !== 'dataAtendimento') {
-          <mat-icon class="sort-icon-inactive">unfold_more</mat-icon>
+          <mat-icon class="sort-icon-inactive" aria-hidden="true">unfold_more</mat-icon>
         }
       </th>
       <td mat-cell *matCellDef="let consulta" class="colw-12">
@@ -26,7 +27,7 @@
       <th mat-header-cell *matHeaderCellDef mat-sort-header class="colw-8">
         Hora
         @if (sortActive !== 'horarioAtendimento') {
-          <mat-icon class="sort-icon-inactive">unfold_more</mat-icon>
+          <mat-icon class="sort-icon-inactive" aria-hidden="true">unfold_more</mat-icon>
         }
       </th>
       <td mat-cell *matCellDef="let consulta" class="colw-8">
@@ -51,7 +52,7 @@
       <th mat-header-cell *matHeaderCellDef mat-sort-header class="colw-12">
         Status
         @if (sortActive !== 'status') {
-          <mat-icon class="sort-icon-inactive">unfold_more</mat-icon>
+          <mat-icon class="sort-icon-inactive" aria-hidden="true">unfold_more</mat-icon>
         }
       </th>
       <td mat-cell *matCellDef="let consulta" class="colw-12">
@@ -69,7 +70,7 @@
       <th mat-header-cell *matHeaderCellDef mat-sort-header class="colw-10">
         Preço
         @if (sortActive !== 'preco') {
-          <mat-icon class="sort-icon-inactive">unfold_more</mat-icon>
+          <mat-icon class="sort-icon-inactive" aria-hidden="true">unfold_more</mat-icon>
         }
       </th>
       <td mat-cell *matCellDef="let consulta" class="colw-10">

@@ -34,11 +34,15 @@
         <a
           class="nav-link"
           href="#"
+          role="button"
+          aria-haspopup="true"
+          aria-controls="dropdown-medico"
+          [attr.aria-expanded]="openDropdown() === 'medico'"
           (click)="$event.preventDefault(); toggleDropdown('medico')"
         >
           Médico
         </a>
-        <div class="dropdown-menu">
+        <div class="dropdown-menu" id="dropdown-medico">
           <a routerLink="/doctors/create">Cadastrar</a>
           <a routerLink="/doctors">Listar ativos</a>
           <a routerLink="/doctors/filter">Aplicar filtros</a>
@@ -53,11 +57,15 @@
         <a
           class="nav-link"
           href="#"
+          role="button"
+          aria-haspopup="true"
+          aria-controls="dropdown-paciente"
+          [attr.aria-expanded]="openDropdown() === 'paciente'"
           (click)="$event.preventDefault(); toggleDropdown('paciente')"
         >
           Paciente
         </a>
-        <div class="dropdown-menu">
+        <div class="dropdown-menu" id="dropdown-paciente">
           <a routerLink="/patients/create">Cadastrar</a>
           <a routerLink="/patients">Listar ativos</a>
           <a routerLink="/patients/filter">Aplicar filtros</a>
@@ -72,11 +80,15 @@
         <a
           class="nav-link"
           href="#"
+          role="button"
+          aria-haspopup="true"
+          aria-controls="dropdown-consulta"
+          [attr.aria-expanded]="openDropdown() === 'consulta'"
           (click)="$event.preventDefault(); toggleDropdown('consulta')"
         >
           Consulta
         </a>
-        <div class="dropdown-menu">
+        <div class="dropdown-menu" id="dropdown-consulta">
           <a
             *appHasRole="['ADMIN','RECEPCIONISTA','MEDICO','PACIENTE']"
             routerLink="/appointments/create"
@@ -101,11 +113,15 @@
         <a
           class="nav-link"
           href="#"
+          role="button"
+          aria-haspopup="true"
+          aria-controls="dropdown-usuario"
+          [attr.aria-expanded]="openDropdown() === 'usuario'"
           (click)="$event.preventDefault(); toggleDropdown('usuario')"
         >
           Usuário
         </a>
-        <div class="dropdown-menu">
+        <div class="dropdown-menu" id="dropdown-usuario">
           <a routerLink="/users/create">Cadastrar</a>
           <a routerLink="/users">Listar ativos</a>
           <a routerLink="/users/filter">Aplicar filtros</a>
@@ -120,11 +136,15 @@
         <a
           class="nav-link"
           href="#"
+          role="button"
+          aria-haspopup="true"
+          aria-controls="dropdown-relatorio"
+          [attr.aria-expanded]="openDropdown() === 'relatorio'"
           (click)="$event.preventDefault(); toggleDropdown('relatorio')"
         >
           Relatório
         </a>
-        <div class="dropdown-menu">
+        <div class="dropdown-menu" id="dropdown-relatorio">
           <a routerLink="/dashboards/medico">Médico</a>
           <a routerLink="/dashboards/paciente">Paciente</a>
           <a routerLink="/dashboards/consultas">Consulta</a>

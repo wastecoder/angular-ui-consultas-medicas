@@ -1,6 +1,7 @@
 <div class="table-responsive">
   <table mat-table
          [dataSource]="medicos"
+         aria-label="Lista de médicos"
          matSort
          [matSortActive]="sortActive"
          [matSortDirection]="sortDirection"
@@ -12,7 +13,7 @@
       <th mat-header-cell *matHeaderCellDef mat-sort-header class="colw-26">
         Nome
         @if (sortActive !== 'nome') {
-          <mat-icon class="sort-icon-inactive">unfold_more</mat-icon>
+          <mat-icon class="sort-icon-inactive" aria-hidden="true">unfold_more</mat-icon>
         }
       </th>
       <td mat-cell *matCellDef="let medico" class="colw-26"> {{ medico.nome }} </td>
@@ -23,7 +24,7 @@
       <th mat-header-cell *matHeaderCellDef mat-sort-header class="colw-14">
         Especialidade
         @if (sortActive !== 'especialidade') {
-          <mat-icon class="sort-icon-inactive">unfold_more</mat-icon>
+          <mat-icon class="sort-icon-inactive" aria-hidden="true">unfold_more</mat-icon>
         }
       </th>
       <td mat-cell *matCellDef="let medico" class="colw-14"> {{ medico.especialidade | titlecase }} </td>
@@ -34,7 +35,7 @@
       <th mat-header-cell *matHeaderCellDef mat-sort-header class="colw-12">
         CRM
         @if (sortActive !== 'crm') {
-          <mat-icon class="sort-icon-inactive">unfold_more</mat-icon>
+          <mat-icon class="sort-icon-inactive" aria-hidden="true">unfold_more</mat-icon>
         }
       </th>
       <td mat-cell *matCellDef="let medico" class="colw-12"> {{ formatCrm(medico) }} </td>

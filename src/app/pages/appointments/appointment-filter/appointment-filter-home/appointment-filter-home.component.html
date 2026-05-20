@@ -3,15 +3,15 @@
 
   <div class="toolbar">
     <button type="button" class="btn-filter" (click)="toggleFilterBar()">
-      <mat-icon>filter_list</mat-icon>
+      <mat-icon aria-hidden="true">filter_list</mat-icon>
       <span>Filtros</span>
     </button>
 
     @if (chips().data) {
       <span class="active-chip chip-data">
         Data: {{ chips().data }}
-        <button class="chip-x" type="button" title="Remover" (click)="clearData()">
-          <mat-icon>close</mat-icon>
+        <button class="chip-x" type="button" aria-label="Remover filtro de data" (click)="clearData()">
+          <mat-icon aria-hidden="true">close</mat-icon>
         </button>
       </span>
     }
@@ -19,8 +19,8 @@
     @if (chips().medico) {
       <span class="active-chip chip-medico">
         Médico: {{ chips().medico }}
-        <button class="chip-x" type="button" title="Remover" (click)="clearMedico()">
-          <mat-icon>close</mat-icon>
+        <button class="chip-x" type="button" aria-label="Remover filtro de médico" (click)="clearMedico()">
+          <mat-icon aria-hidden="true">close</mat-icon>
         </button>
       </span>
     }
@@ -28,8 +28,8 @@
     @if (chips().paciente) {
       <span class="active-chip chip-paciente">
         Paciente: {{ chips().paciente }}
-        <button class="chip-x" type="button" title="Remover" (click)="clearPaciente()">
-          <mat-icon>close</mat-icon>
+        <button class="chip-x" type="button" aria-label="Remover filtro de paciente" (click)="clearPaciente()">
+          <mat-icon aria-hidden="true">close</mat-icon>
         </button>
       </span>
     }
@@ -37,8 +37,8 @@
     @if (chips().status) {
       <span class="active-chip chip-status">
         Status: {{ chips().status }}
-        <button class="chip-x" type="button" title="Remover" (click)="clearStatus()">
-          <mat-icon>close</mat-icon>
+        <button class="chip-x" type="button" aria-label="Remover filtro de status" (click)="clearStatus()">
+          <mat-icon aria-hidden="true">close</mat-icon>
         </button>
       </span>
     }
@@ -115,8 +115,8 @@
 
       <div class="bar-actions">
         <button type="button" class="btn-apply" (click)="applyDraftFilters()">Filtrar</button>
-        <button type="button" class="icon-btn" title="Fechar filtros" (click)="toggleFilterBar()">
-          <mat-icon>close</mat-icon>
+        <button type="button" class="icon-btn" aria-label="Fechar filtros" (click)="toggleFilterBar()">
+          <mat-icon aria-hidden="true">close</mat-icon>
         </button>
       </div>
     </section>

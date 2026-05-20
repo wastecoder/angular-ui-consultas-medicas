@@ -3,15 +3,15 @@
 
   <div class="toolbar">
     <button type="button" class="btn-filter" (click)="toggleFilterBar()">
-      <mat-icon>filter_list</mat-icon>
+      <mat-icon aria-hidden="true">filter_list</mat-icon>
       <span>Filtros</span>
     </button>
 
     @if (chips().status) {
       <span class="active-chip chip-status">
         Status: {{ chips().status }}
-        <button class="chip-x" type="button" title="Remover" (click)="clearStatus()">
-          <mat-icon>close</mat-icon>
+        <button class="chip-x" type="button" aria-label="Remover filtro de status" (click)="clearStatus()">
+          <mat-icon aria-hidden="true">close</mat-icon>
         </button>
       </span>
     }
@@ -19,8 +19,8 @@
     @if (chips().nome) {
       <span class="active-chip chip-name">
         Nome: {{ chips().nome }}
-        <button class="chip-x" type="button" title="Remover" (click)="clearNome()">
-          <mat-icon>close</mat-icon>
+        <button class="chip-x" type="button" aria-label="Remover filtro de nome" (click)="clearNome()">
+          <mat-icon aria-hidden="true">close</mat-icon>
         </button>
       </span>
     }
@@ -28,8 +28,8 @@
     @if (chips().crm) {
       <span class="active-chip chip-crm">
         CRM: {{ chips().crm }}
-        <button class="chip-x" type="button" title="Remover" (click)="clearCrm()">
-          <mat-icon>close</mat-icon>
+        <button class="chip-x" type="button" aria-label="Remover filtro de CRM" (click)="clearCrm()">
+          <mat-icon aria-hidden="true">close</mat-icon>
         </button>
       </span>
     }
@@ -37,8 +37,8 @@
     @if (chips().especialidade) {
       <span class="active-chip chip-esp">
         Especialidade: {{ chips().especialidade }}
-        <button class="chip-x" type="button" title="Remover" (click)="clearEspecialidade()">
-          <mat-icon>close</mat-icon>
+        <button class="chip-x" type="button" aria-label="Remover filtro de especialidade" (click)="clearEspecialidade()">
+          <mat-icon aria-hidden="true">close</mat-icon>
         </button>
       </span>
     }
@@ -95,8 +95,8 @@
 
       <div class="bar-actions">
         <button type="button" class="btn-apply" (click)="applyDraftFilters()">Filtrar</button>
-        <button type="button" class="icon-btn" title="Fechar filtros" (click)="toggleFilterBar()">
-          <mat-icon>close</mat-icon>
+        <button type="button" class="icon-btn" aria-label="Fechar filtros" (click)="toggleFilterBar()">
+          <mat-icon aria-hidden="true">close</mat-icon>
         </button>
       </div>
     </section>

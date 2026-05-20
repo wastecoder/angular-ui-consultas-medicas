@@ -1,6 +1,7 @@
 <div class="table-responsive">
   <table mat-table
          [dataSource]="pacientes"
+         aria-label="Lista de pacientes"
          matSort
          [matSortActive]="sortActive"
          [matSortDirection]="sortDirection"
@@ -12,7 +13,7 @@
       <th mat-header-cell *matHeaderCellDef mat-sort-header class="colw-20">
         Nome
         @if (sortActive !== 'nome') {
-          <mat-icon class="sort-icon-inactive">unfold_more</mat-icon>
+          <mat-icon class="sort-icon-inactive" aria-hidden="true">unfold_more</mat-icon>
         }
       </th>
       <td mat-cell *matCellDef="let paciente" class="colw-20"> {{ paciente.nome }} </td>
@@ -23,7 +24,7 @@
       <th mat-header-cell *matHeaderCellDef mat-sort-header class="colw-15">
         CPF
         @if (sortActive !== 'cpf') {
-          <mat-icon class="sort-icon-inactive">unfold_more</mat-icon>
+          <mat-icon class="sort-icon-inactive" aria-hidden="true">unfold_more</mat-icon>
         }
       </th>
       <td mat-cell *matCellDef="let paciente" class="colw-15"> {{ formatCpf(paciente.cpf) }} </td>
@@ -34,7 +35,7 @@
       <th mat-header-cell *matHeaderCellDef mat-sort-header class="colw-10">
         Sexo
         @if (sortActive !== 'sexo') {
-          <mat-icon class="sort-icon-inactive">unfold_more</mat-icon>
+          <mat-icon class="sort-icon-inactive" aria-hidden="true">unfold_more</mat-icon>
         }
       </th>
       <td mat-cell *matCellDef="let paciente" class="colw-10"> {{ paciente.sexo | titlecase }} </td>

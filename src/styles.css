@@ -596,3 +596,30 @@ mat-dialog-actions {
     grid-template-columns: 1fr;
   }
 }
+
+
+    /* Acessibilidade — skip link "pular para o conteúdo" */
+/* Fica fora da tela até receber foco via teclado (Tab). */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  z-index: 1000;
+  padding: 10px 16px;
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-default);
+  border-radius: 0 0 8px 0;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* O <main> recebe foco programatico ao usar o skip link; evita o
+   contorno de foco em volta da pagina inteira. */
+#conteudo-principal:focus {
+  outline: none;
+}

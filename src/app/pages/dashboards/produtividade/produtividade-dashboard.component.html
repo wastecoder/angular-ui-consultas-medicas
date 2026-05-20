@@ -2,7 +2,7 @@
   <h1 class="page-title-list">Dashboard de Produtividade</h1>
 
   @if (kpisLoading()) {
-    <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+    <mat-progress-bar mode="indeterminate" aria-label="Carregando"></mat-progress-bar>
   }
 
   <!-- KPIs principais: Médias + Taxa de comparecimento -->
@@ -82,7 +82,7 @@
     <div class="tempos-grid">
 
       <mat-card class="tempo-card">
-        <div class="tempo-icon">
+        <div class="tempo-icon" aria-hidden="true">
           <mat-icon>schedule</mat-icon>
         </div>
         <div class="tempo-body">
@@ -114,7 +114,7 @@
       </mat-card>
 
       <mat-card class="tempo-card">
-        <div class="tempo-icon">
+        <div class="tempo-icon" aria-hidden="true">
           <mat-icon>hourglass_top</mat-icon>
         </div>
         <div class="tempo-body">
@@ -186,7 +186,7 @@
     </div>
 
     @if (mesLoading()) {
-      <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+      <mat-progress-bar mode="indeterminate" aria-label="Carregando"></mat-progress-bar>
     }
 
     <div class="section-body">
@@ -204,7 +204,11 @@
       </div>
 
       <div class="table-wrap table-responsive">
-        <table mat-table [dataSource]="consultasPorMesPage()?.content ?? []">
+        <table
+          mat-table
+          [dataSource]="consultasPorMesPage()?.content ?? []"
+          aria-label="Consultas por mês"
+        >
           <ng-container matColumnDef="ano">
             <th mat-header-cell *matHeaderCellDef>Ano</th>
             <td mat-cell *matCellDef="let row">{{ row.ano }}</td>
