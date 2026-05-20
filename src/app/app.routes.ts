@@ -1,42 +1,13 @@
 import { Routes } from '@angular/router';
-import { HomeComponent } from '@pages/home/home.component';
-import { DoctorCreateComponent } from '@pages/doctors/doctor-create/doctor-create.component';
-import { DoctorListComponent } from '@pages/doctors/doctor-list/doctor-list.component';
-import { DoctorEditComponent } from '@pages/doctors/doctor-edit/doctor-edit.component';
-import { DoctorProfileComponent } from '@pages/doctors/doctor-profile/doctor-profile.component';
-import { DoctorFilterHomeComponent } from '@pages/doctors/doctor-filter/doctor-filter-home/doctor-filter-home.component';
-import { PatientCreateComponent } from '@pages/patients/patient-create/patient-create.component';
-import { PatientListComponent } from '@pages/patients/patient-list/patient-list.component';
-import { PatientEditComponent } from '@pages/patients/patient-edit/patient-edit.component';
-import { PatientProfileComponent } from '@pages/patients/patient-profile/patient-profile.component';
-import { PatientFilterHomeComponent } from '@pages/patients/patient-filter/patient-filter-home/patient-filter-home.component';
-import { AppointmentCreateComponent } from '@pages/appointments/appointment-create/appointment-create.component';
-import { AppointmentListComponent } from '@pages/appointments/appointment-list/appointment-list.component';
-import { AppointmentEditComponent } from '@pages/appointments/appointment-edit/appointment-edit.component';
-import { AppointmentProfileComponent } from '@pages/appointments/appointment-profile/appointment-profile.component';
-import { AppointmentFilterHomeComponent } from '@pages/appointments/appointment-filter/appointment-filter-home/appointment-filter-home.component';
-import { UserCreateComponent } from '@pages/users/user-create/user-create.component';
-import { UserListComponent } from '@pages/users/user-list/user-list.component';
-import { UserEditComponent } from '@pages/users/user-edit/user-edit.component';
-import { UserProfileComponent } from '@pages/users/user-profile/user-profile.component';
-import { UserFilterHomeComponent } from '@pages/users/user-filter/user-filter-home/user-filter-home.component';
-import { OperationalDashboardComponent } from '@pages/dashboards/operational/operational-dashboard.component';
-import { FinancialDashboardComponent } from '@pages/dashboards/financial/financial-dashboard.component';
-import { AppointmentsDashboardComponent } from '@pages/dashboards/appointments/appointments-dashboard.component';
-import { MedicoDashboardComponent } from '@pages/dashboards/medico/medico-dashboard.component';
-import { PatientDashboardComponent } from '@pages/dashboards/paciente/paciente-dashboard.component';
-import { ProdutividadeDashboardComponent } from '@pages/dashboards/produtividade/produtividade-dashboard.component';
-import { ProfileComponent } from '@pages/profile/profile.component';
-import { LoginHomeComponent } from '@pages/auth/login/login-home/login-home.component';
-import { SignupComponent } from '@pages/auth/signup/signup.component';
-import { ForgotPasswordComponent } from '@pages/auth/forgot-password/forgot-password.component';
-import { ResetPasswordComponent } from '@pages/auth/reset-password/reset-password.component';
 import { LayoutFullComponent } from './layouts/layout-full/layout-full.component';
 import { LayoutBlankComponent } from './layouts/layout-blank/layout-blank.component';
-import { LogoutComponent } from '@pages/logout/logout.component';
 import { authGuard } from '@guards/auth.guard';
 import { roleGuard } from '@guards/role.guard';
 
+// As páginas usam `loadComponent` (lazy loading): cada rota vira um chunk
+// separado, carregado sob demanda. Assim o bundle inicial (`main`) fica enxuto
+// — só o shell, os layouts e o Angular/Material core — e o código pesado dos
+// dashboards (Chart.js) só baixa quando o usuário abre o dashboard.
 export const routes: Routes = [
   // Rotas com layout completo (navbar + footer)
   {
@@ -45,7 +16,8 @@ export const routes: Routes = [
     children: [
       {
         path: '',
-        component: HomeComponent,
+        loadComponent: () =>
+          import('@pages/home/home.component').then((m) => m.HomeComponent),
         data: { title: 'Página Inicial' },
       },
       {
@@ -55,31 +27,46 @@ export const routes: Routes = [
         children: [
           {
             path: '',
-            component: DoctorListComponent,
+            loadComponent: () =>
+              import('@pages/doctors/doctor-list/doctor-list.component').then(
+                (m) => m.DoctorListComponent,
+              ),
             canActivate: [roleGuard(['ADMIN', 'RECEPCIONISTA'])],
             data: { title: 'Lista de Médicos' },
           },
           {
             path: 'create',
-            component: DoctorCreateComponent,
+            loadComponent: () =>
+              import('@pages/doctors/doctor-create/doctor-create.component').then(
+                (m) => m.DoctorCreateComponent,
+              ),
             canActivate: [roleGuard(['ADMIN', 'RECEPCIONISTA'])],
             data: { title: 'Novo Médico' },
           },
           {
             path: ':id/edit',
-            component: DoctorEditComponent,
+            loadComponent: () =>
+              import('@pages/doctors/doctor-edit/doctor-edit.component').then(
+                (m) => m.DoctorEditComponent,
+              ),
             canActivate: [roleGuard(['ADMIN'])],
             data: { title: 'Editar Médico' },
           },
           {
             path: ':id/profile',
-            component: DoctorProfileComponent,
+            loadComponent: () =>
+              import('@pages/doctors/doctor-profile/doctor-profile.component').then(
+                (m) => m.DoctorProfileComponent,
+              ),
             canActivate: [roleGuard(['ADMIN', 'RECEPCIONISTA', 'MEDICO'])],
             data: { title: 'Perfil do Médico' },
           },
           {
             path: 'filter',
-            component: DoctorFilterHomeComponent,
+            loadComponent: () =>
+              import(
+                '@pages/doctors/doctor-filter/doctor-filter-home/doctor-filter-home.component'
+              ).then((m) => m.DoctorFilterHomeComponent),
             canActivate: [roleGuard(['ADMIN', 'RECEPCIONISTA'])],
             data: { title: 'Filtrar Médico' },
           },
@@ -92,31 +79,46 @@ export const routes: Routes = [
         children: [
           {
             path: '',
-            component: PatientListComponent,
+            loadComponent: () =>
+              import('@pages/patients/patient-list/patient-list.component').then(
+                (m) => m.PatientListComponent,
+              ),
             canActivate: [roleGuard(['ADMIN', 'RECEPCIONISTA'])],
             data: { title: 'Lista de Pacientes' },
           },
           {
             path: 'create',
-            component: PatientCreateComponent,
+            loadComponent: () =>
+              import('@pages/patients/patient-create/patient-create.component').then(
+                (m) => m.PatientCreateComponent,
+              ),
             canActivate: [roleGuard(['ADMIN', 'RECEPCIONISTA'])],
             data: { title: 'Novo Paciente' },
           },
           {
             path: ':id/edit',
-            component: PatientEditComponent,
+            loadComponent: () =>
+              import('@pages/patients/patient-edit/patient-edit.component').then(
+                (m) => m.PatientEditComponent,
+              ),
             canActivate: [roleGuard(['ADMIN'])],
             data: { title: 'Editar Paciente' },
           },
           {
             path: ':id/profile',
-            component: PatientProfileComponent,
+            loadComponent: () =>
+              import('@pages/patients/patient-profile/patient-profile.component').then(
+                (m) => m.PatientProfileComponent,
+              ),
             canActivate: [roleGuard(['ADMIN', 'RECEPCIONISTA', 'PACIENTE'])],
             data: { title: 'Perfil do Paciente' },
           },
           {
             path: 'filter',
-            component: PatientFilterHomeComponent,
+            loadComponent: () =>
+              import(
+                '@pages/patients/patient-filter/patient-filter-home/patient-filter-home.component'
+              ).then((m) => m.PatientFilterHomeComponent),
             canActivate: [roleGuard(['ADMIN', 'RECEPCIONISTA'])],
             data: { title: 'Filtrar Paciente' },
           },
@@ -129,31 +131,46 @@ export const routes: Routes = [
         children: [
           {
             path: '',
-            component: AppointmentListComponent,
+            loadComponent: () =>
+              import('@pages/appointments/appointment-list/appointment-list.component').then(
+                (m) => m.AppointmentListComponent,
+              ),
             canActivate: [roleGuard(['ADMIN', 'RECEPCIONISTA', 'MEDICO', 'PACIENTE'])],
             data: { title: 'Lista de Consultas' },
           },
           {
             path: 'create',
-            component: AppointmentCreateComponent,
+            loadComponent: () =>
+              import('@pages/appointments/appointment-create/appointment-create.component').then(
+                (m) => m.AppointmentCreateComponent,
+              ),
             canActivate: [roleGuard(['ADMIN', 'RECEPCIONISTA', 'MEDICO', 'PACIENTE'])],
             data: { title: 'Nova Consulta' },
           },
           {
             path: ':id/edit',
-            component: AppointmentEditComponent,
+            loadComponent: () =>
+              import('@pages/appointments/appointment-edit/appointment-edit.component').then(
+                (m) => m.AppointmentEditComponent,
+              ),
             canActivate: [roleGuard(['ADMIN', 'RECEPCIONISTA'])],
             data: { title: 'Editar Consulta' },
           },
           {
             path: ':id/profile',
-            component: AppointmentProfileComponent,
+            loadComponent: () =>
+              import('@pages/appointments/appointment-profile/appointment-profile.component').then(
+                (m) => m.AppointmentProfileComponent,
+              ),
             canActivate: [roleGuard(['ADMIN', 'RECEPCIONISTA'])],
             data: { title: 'Perfil da Consulta' },
           },
           {
             path: 'filter',
-            component: AppointmentFilterHomeComponent,
+            loadComponent: () =>
+              import(
+                '@pages/appointments/appointment-filter/appointment-filter-home/appointment-filter-home.component'
+              ).then((m) => m.AppointmentFilterHomeComponent),
             canActivate: [roleGuard(['ADMIN', 'RECEPCIONISTA'])],
             data: { title: 'Filtrar Consulta' },
           },
@@ -166,31 +183,46 @@ export const routes: Routes = [
         children: [
           {
             path: '',
-            component: UserListComponent,
+            loadComponent: () =>
+              import('@pages/users/user-list/user-list.component').then(
+                (m) => m.UserListComponent,
+              ),
             canActivate: [roleGuard(['ADMIN', 'RECEPCIONISTA'])],
             data: { title: 'Lista de Usuários' },
           },
           {
             path: 'create',
-            component: UserCreateComponent,
+            loadComponent: () =>
+              import('@pages/users/user-create/user-create.component').then(
+                (m) => m.UserCreateComponent,
+              ),
             canActivate: [roleGuard(['ADMIN', 'RECEPCIONISTA'])],
             data: { title: 'Novo Usuário' },
           },
           {
             path: ':id/edit',
-            component: UserEditComponent,
+            loadComponent: () =>
+              import('@pages/users/user-edit/user-edit.component').then(
+                (m) => m.UserEditComponent,
+              ),
             canActivate: [roleGuard(['ADMIN'])],
             data: { title: 'Editar Usuário' },
           },
           {
             path: ':id/profile',
-            component: UserProfileComponent,
+            loadComponent: () =>
+              import('@pages/users/user-profile/user-profile.component').then(
+                (m) => m.UserProfileComponent,
+              ),
             canActivate: [roleGuard(['ADMIN', 'RECEPCIONISTA'])],
             data: { title: 'Perfil do Usuário' },
           },
           {
             path: 'filter',
-            component: UserFilterHomeComponent,
+            loadComponent: () =>
+              import(
+                '@pages/users/user-filter/user-filter-home/user-filter-home.component'
+              ).then((m) => m.UserFilterHomeComponent),
             canActivate: [roleGuard(['ADMIN', 'RECEPCIONISTA'])],
             data: { title: 'Filtrar Usuários' },
           },
@@ -203,37 +235,55 @@ export const routes: Routes = [
         children: [
           {
             path: 'operacional',
-            component: OperationalDashboardComponent,
+            loadComponent: () =>
+              import('@pages/dashboards/operational/operational-dashboard.component').then(
+                (m) => m.OperationalDashboardComponent,
+              ),
             canActivate: [roleGuard(['ADMIN', 'RECEPCIONISTA'])],
             data: { title: 'Dashboard Operacional' },
           },
           {
             path: 'financeiro',
-            component: FinancialDashboardComponent,
+            loadComponent: () =>
+              import('@pages/dashboards/financial/financial-dashboard.component').then(
+                (m) => m.FinancialDashboardComponent,
+              ),
             canActivate: [roleGuard(['ADMIN', 'RECEPCIONISTA'])],
             data: { title: 'Dashboard Financeiro' },
           },
           {
             path: 'consultas',
-            component: AppointmentsDashboardComponent,
+            loadComponent: () =>
+              import('@pages/dashboards/appointments/appointments-dashboard.component').then(
+                (m) => m.AppointmentsDashboardComponent,
+              ),
             canActivate: [roleGuard(['ADMIN', 'RECEPCIONISTA'])],
             data: { title: 'Dashboard de Consultas' },
           },
           {
             path: 'medico',
-            component: MedicoDashboardComponent,
+            loadComponent: () =>
+              import('@pages/dashboards/medico/medico-dashboard.component').then(
+                (m) => m.MedicoDashboardComponent,
+              ),
             canActivate: [roleGuard(['ADMIN', 'RECEPCIONISTA'])],
             data: { title: 'Dashboard Médico' },
           },
           {
             path: 'paciente',
-            component: PatientDashboardComponent,
+            loadComponent: () =>
+              import('@pages/dashboards/paciente/paciente-dashboard.component').then(
+                (m) => m.PatientDashboardComponent,
+              ),
             canActivate: [roleGuard(['ADMIN', 'RECEPCIONISTA'])],
             data: { title: 'Dashboard de Pacientes' },
           },
           {
             path: 'produtividade',
-            component: ProdutividadeDashboardComponent,
+            loadComponent: () =>
+              import('@pages/dashboards/produtividade/produtividade-dashboard.component').then(
+                (m) => m.ProdutividadeDashboardComponent,
+              ),
             canActivate: [roleGuard(['ADMIN', 'RECEPCIONISTA'])],
             data: { title: 'Dashboard de Produtividade' },
           },
@@ -241,7 +291,8 @@ export const routes: Routes = [
       },
       {
         path: 'perfil',
-        component: ProfileComponent,
+        loadComponent: () =>
+          import('@pages/profile/profile.component').then((m) => m.ProfileComponent),
         canActivate: [authGuard],
         data: { title: 'Meu Perfil' },
       },
@@ -255,27 +306,38 @@ export const routes: Routes = [
     children: [
       {
         path: 'login',
-        component: LoginHomeComponent,
+        loadComponent: () =>
+          import('@pages/auth/login/login-home/login-home.component').then(
+            (m) => m.LoginHomeComponent,
+          ),
         data: { title: 'Login' },
       },
       {
         path: 'signup',
-        component: SignupComponent,
+        loadComponent: () =>
+          import('@pages/auth/signup/signup.component').then((m) => m.SignupComponent),
         data: { title: 'Criar conta' },
       },
       {
         path: 'forgot-password',
-        component: ForgotPasswordComponent,
+        loadComponent: () =>
+          import('@pages/auth/forgot-password/forgot-password.component').then(
+            (m) => m.ForgotPasswordComponent,
+          ),
         data: { title: 'Recuperar senha' },
       },
       {
         path: 'reset-password',
-        component: ResetPasswordComponent,
+        loadComponent: () =>
+          import('@pages/auth/reset-password/reset-password.component').then(
+            (m) => m.ResetPasswordComponent,
+          ),
         data: { title: 'Redefinir senha' },
       },
       {
         path: 'logout',
-        component: LogoutComponent,
+        loadComponent: () =>
+          import('@pages/logout/logout.component').then((m) => m.LogoutComponent),
         canActivate: [authGuard],
         data: { title: 'Logout' },
       },
