@@ -1,6 +1,6 @@
 :host {
   --login-input-bg: var(--bg-elevated);
-  --login-text-muted: #888;
+  --login-text-muted: var(--text-muted);
 }
 
 .login-main {
@@ -112,7 +112,7 @@
 }
 
 .login-forgot:hover {
-  color: #2F83D6;
+  color: var(--color-link);
   text-decoration: underline;
 }
 
@@ -132,7 +132,7 @@
 }
 
 .login-submit[disabled] {
-  background-color: #0B3966 !important;
+  background-color: var(--bg-button-disabled) !important;
   color: var(--text-soft) !important;
   opacity: 1 !important;
 }

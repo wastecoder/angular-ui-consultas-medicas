@@ -29,17 +29,17 @@
 }
 
 .icon-success {
-  background-color: rgba(76, 175, 80, 0.18);
+  background-color: rgba(var(--color-success-rgb), 0.18);
   color: var(--color-success);
 }
 
 .icon-warning {
-  background-color: rgba(255, 152, 0, 0.18);
+  background-color: rgba(var(--color-warning-rgb), 0.18);
   color: var(--color-warning);
 }
 
 .icon-error {
-  background-color: rgba(244, 67, 54, 0.18);
+  background-color: rgba(var(--color-error-rgb), 0.18);
   color: var(--color-error);
 }
 
@@ -48,7 +48,7 @@
   padding: 0 !important;
   font-size: 1.15rem;
   font-weight: 600;
-  color: white;
+  color: var(--text-primary);
   background: transparent !important;
   text-transform: none !important;
   letter-spacing: normal;
@@ -105,25 +105,25 @@
 }
 
 .btn-outline:hover {
-  background-color: rgba(255, 255, 255, 0.06);
-  color: white;
+  background-color: rgba(var(--overlay-rgb), 0.06);
+  color: var(--text-primary);
   filter: none;
 }
 
 .btn-success {
   background-color: var(--color-success);
-  color: white;
+  color: var(--text-on-accent);
   border: none;
 }
 
 .btn-warning {
   background-color: var(--color-warning);
-  color: #1a1a1a;
+  color: var(--text-inverse);
   border: none;
 }
 
 .btn-danger {
   background-color: var(--color-error);
-  color: white;
+  color: var(--text-on-accent);
   border: none;
 }

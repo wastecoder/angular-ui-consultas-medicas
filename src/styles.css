@@ -1,5 +1,11 @@
-    /* Tokens semânticos */
+    /* Tokens semânticos
+   Todas as cores da aplicação ficam aqui. Componentes nunca usam cor
+   literal — sempre `var(--token)`. Para criar um tema claro, basta
+   redeclarar estes mesmos tokens sob `:root[data-theme="light"]`. */
 :root {
+  /* Esquema de cor nativo (scrollbars, controles de form padrão) */
+  --color-scheme: dark;
+
   /* Backgrounds */
   --bg-page: #121212;
   --bg-card: #202020;
@@ -7,21 +13,97 @@
   --bg-raised: #2A2A2A;
   --bg-table: #242424;
   --bg-action: #303030;
+  --bg-dialog-header: #151515;
+  --bg-select-panel: #353535;
+  --bg-option-hover: #454545;
+  --bg-option-selected: #656565;
+  --bg-button-disabled: #0B3966;
+  --bg-calendar-hover: #5A5A5A;
+  --bg-calendar-selected: #3A3A3A;
+  --bg-calendar-range: #454545;
+
+  /* Realce translúcido (hover/seleção sobre superfícies).
+     No tema escuro é branco; no claro deve virar preto. */
+  --overlay-rgb: 255, 255, 255;
 
   /* Text */
   --text-primary: #FFF;
   --text-secondary: #D2D2D2;
   --text-soft: #CCC;
+  --text-muted: #888;
   --text-error: #FF2F45;
+  /* Texto que fica sobre fundo de cor saturada (botões/badges accent) —
+     permanece claro nos dois temas. */
+  --text-on-accent: #FFF;
+  /* Texto escuro sobre superfície clara (ex.: chip "pill" claro). */
+  --text-inverse: #1A1A1A;
 
   /* Borders */
   --border-default: #333;
+  --border-hover: #7C7C7C;
 
   /* Brand / status */
   --color-primary: #1976D2;
+  --color-primary-dark: #0D47A1;
+  --color-primary-light: #64B5F6;
   --color-success: #4CAF50;
   --color-warning: #FF9800;
   --color-error: #F44336;
+  --color-error-light: #EF5350;
+  --color-info: #00BCD4;
+  --color-link: #2F83D6;
+
+  /* Versões RGB dos status — para compor cores translúcidas com rgba() */
+  --color-primary-rgb: 25, 118, 210;
+  --color-success-rgb: 76, 175, 80;
+  --color-warning-rgb: 255, 152, 0;
+  --color-error-rgb: 244, 67, 54;
+  --color-info-rgb: 0, 188, 212;
+
+  /* Badges de status estilo "pill" claro (tabela de usuários) */
+  --badge-active-bg: #E6F4EA;
+  --badge-active-text: #1E7D32;
+  --badge-inactive-bg: #F1F3F4;
+  --badge-inactive-text: #5F6368;
+}
+
+    /* Tema claro
+   Redeclara apenas os tokens que mudam de valor. É ativado quando o
+   <html> recebe `data-theme="light"` (feito pelo ThemeService). Tokens
+   não listados aqui (status, badges, --text-on-accent) são compartilhados
+   entre os dois temas. */
+:root[data-theme="light"] {
+  --color-scheme: light;
+
+  /* Backgrounds */
+  --bg-page: #F4F5F7;
+  --bg-card: #FFFFFF;
+  --bg-elevated: #ECEEF1;
+  --bg-raised: #E4E7EB;
+  --bg-table: #FFFFFF;
+  --bg-action: #E0E3E7;
+  --bg-dialog-header: #E4E7EB;
+  --bg-select-panel: #FFFFFF;
+  --bg-option-hover: #ECEEF1;
+  --bg-option-selected: #D6DBE0;
+  --bg-button-disabled: #A9C7E8;
+  --bg-calendar-hover: #E4E7EB;
+  --bg-calendar-selected: #C5D9F0;
+  --bg-calendar-range: #E3EBF5;
+
+  /* Realce translúcido — preto no tema claro (no escuro é branco) */
+  --overlay-rgb: 0, 0, 0;
+
+  /* Text */
+  --text-primary: #1A1A1A;
+  --text-secondary: #444444;
+  --text-soft: #6A6A6A;
+  --text-muted: #888888;
+  --text-error: #D32F2F;
+
+  /* Borders */
+  --border-default: #D5D7DB;
+  --border-hover: #9A9A9A;
 }
 
     /* Breakpoints responsivos — padrão do projeto
@@ -34,8 +116,8 @@
     /* Estilização geral*/
 html, body {
   background-color: var(--bg-page);
-  color: white;
-  color-scheme: dark;
+  color: var(--text-primary);
+  color-scheme: var(--color-scheme);
 
   height: 100%;
   margin: 0;
@@ -72,7 +154,7 @@ hr {
 }
 
 .btn-transparent:hover {
-  color: white !important;
+  color: var(--text-primary) !important;
   background-color: var(--border-default) !important;
 }
 
@@ -127,7 +209,7 @@ hr {
   text-align: center;
   text-transform: uppercase;
   margin-bottom: 55px;
-  color: white;
+  color: var(--text-primary);
 }
 
 
@@ -160,7 +242,7 @@ button.btn-form {
 }
 
 button.btn-form[disabled] {
-  background-color: #0B3966 !important;
+  background-color: var(--bg-button-disabled) !important;
   color: var(--text-soft) !important;
   opacity: 1 !important;
 }
@@ -180,19 +262,19 @@ mat-error {
 /* Mantém fundo preto e texto branco com autocomplete */
 input:-webkit-autofill {
   -webkit-box-shadow: 0 0 0 1000px var(--bg-card) inset !important;
-  -webkit-text-fill-color: white !important;
+  -webkit-text-fill-color: var(--text-primary) !important;
 }
 
 :root {
   /* Deixa a borda e label do campo brancas ao passar o mouse ou focar */
-  --mdc-outlined-text-field-hover-outline-color: #FFF;
-  --mdc-outlined-text-field-focus-outline-color: #FFF;
-  --mdc-outlined-text-field-hover-label-text-color: #FFF;
-  --mdc-outlined-text-field-focus-label-text-color: #FFF;
+  --mdc-outlined-text-field-hover-outline-color: var(--text-primary);
+  --mdc-outlined-text-field-focus-outline-color: var(--text-primary);
+  --mdc-outlined-text-field-hover-label-text-color: var(--text-primary);
+  --mdc-outlined-text-field-focus-label-text-color: var(--text-primary);
 
   /* Deixa a borda e label dos campos um branco claro */
-  --mdc-outlined-text-field-outline-color: #D2D2D2;
-  --mdc-outlined-text-field-label-text-color: #D2D2D2;
+  --mdc-outlined-text-field-outline-color: var(--text-secondary);
+  --mdc-outlined-text-field-label-text-color: var(--text-secondary);
 }
 
 /* Deixa o label do checkbox branco */
@@ -202,7 +284,7 @@ input:-webkit-autofill {
 
 /* Deixa a cor da borda da caixa do checkbox cinza */
 .mat-mdc-checkbox:hover .mdc-checkbox__background {
-  border-color: #7C7C7C !important;
+  border-color: var(--border-hover) !important;
 }
 
 /* Remove espaçamento à esquerda do mat-checkbox */
@@ -218,13 +300,13 @@ input:-webkit-autofill {
 
 /* Select: fundo das opções */
 .mat-mdc-select-panel {
-  background-color: #353535 !important;
+  background-color: var(--bg-select-panel) !important;
 }
 
 /* Select: cor  */
 .mat-mdc-option:hover,
 .mat-mdc-option.mdc-list-item:hover {
-  background-color: #454545 !important;
+  background-color: var(--bg-option-hover) !important;
 }
 
 /* Select: cor do "check" quando selecionado */
@@ -244,7 +326,7 @@ input:-webkit-autofill {
 
 /* Select: fundo da opção selecionada quando reabre o menu */
 .mat-mdc-option.mdc-list-item--selected {
-  background-color: #656565 !important;
+  background-color: var(--bg-option-selected) !important;
 }
 
 /* Select: fundo e cor do texto da opção selecionada quando reabre o menu */
@@ -257,7 +339,7 @@ input:-webkit-autofill {
 /* Autocomplete: fundo do painel (mesmo tom do MatSelect). As regras de
    .mat-mdc-option (hover, selected, texto) acima já são compartilhadas. */
 .mat-mdc-autocomplete-panel {
-  background-color: #353535 !important;
+  background-color: var(--bg-select-panel) !important;
 }
 
 
@@ -271,7 +353,7 @@ table.mat-mdc-table {
 /* Fonte branca nas células */
 table.mat-mdc-table .mat-mdc-header-cell,
 table.mat-mdc-table .mat-mdc-cell {
-  color: white !important;
+  color: var(--text-primary) !important;
 }
 
 /* Fundo mais escuro no cabeçalho */
@@ -282,13 +364,13 @@ table.mat-mdc-table .mat-mdc-header-row {
 /* Botões de ação */
 .action-button {
   background-color: var(--bg-action) !important;
-  color: white !important;
+  color: var(--text-primary) !important;
 }
 
 /* Paginator: cor de fundo e fonte */
 .mat-mdc-paginator {
   background-color: var(--bg-elevated) !important;
-  color: white !important;
+  color: var(--text-primary) !important;
 }
 
 /* Paginator: cor do fundo dos ícones com hover */
@@ -298,7 +380,7 @@ table.mat-mdc-table .mat-mdc-header-row {
 
 /* Paginator: cor dos ícones (primeiro, anterior, próximo, último) */
 .mat-mdc-paginator .mat-mdc-paginator-icon {
-  fill: white !important;
+  fill: var(--text-primary) !important;
 }
 
 /* Paginator: opacidade da cor dos ícones desativados */
@@ -362,7 +444,7 @@ table.mat-mdc-table .mat-mdc-header-row {
 }
 
 .mat-mdc-dialog-title {
-  background-color: #151515 !important;
+  background-color: var(--bg-dialog-header) !important;
   color: var(--text-primary) !important;
   text-transform: uppercase;
   text-align: center;
@@ -431,8 +513,8 @@ mat-dialog-actions {
 }
 
 .mat-calendar-period-button {
-  --mdc-text-button-hover-state-layer-color: #5a5a5a;
-  --mat-text-button-state-layer-color: #5a5a5a;
+  --mdc-text-button-hover-state-layer-color: var(--bg-calendar-hover);
+  --mat-text-button-state-layer-color: var(--bg-calendar-hover);
   --mat-text-button-hover-state-layer-opacity: 1;
 }
 
@@ -454,18 +536,18 @@ mat-dialog-actions {
 }
 
 .mat-calendar-body-cell:not(.mat-calendar-body-disabled):hover > .mat-calendar-body-cell-content:not(.mat-calendar-body-selected) {
-  background-color: #5a5a5a !important;
+  background-color: var(--bg-calendar-hover) !important;
 }
 
 .mat-calendar-body-selected {
-  background-color: #3a3a3a !important;
+  background-color: var(--bg-calendar-selected) !important;
   color: var(--text-primary) !important;
 }
 
 /* Range picker: cor das datas entre o início e o fim (parecida com hover, mas distinta). */
 .mat-calendar-body-in-range::before,
 .mat-calendar-body-in-comparison-range::before {
-  background: #454545 !important;
+  background: var(--bg-calendar-range) !important;
 }
 
 .mat-calendar-body-today:not(.mat-calendar-body-selected):not(.mat-calendar-body-comparison-identical) {
@@ -556,7 +638,7 @@ mat-dialog-actions {
   font-weight: 500;
   font-size: 0.88rem;
   font-family: inherit;
-  color: var(--text-primary);
+  color: var(--text-on-accent);
   background-color: var(--color-primary);
 }
 
@@ -568,9 +650,9 @@ mat-dialog-actions {
     /* Dashboards - mat-button-toggle no tema escuro (compartilhado) */
 .dash-toggle {
   --mat-standard-button-toggle-background-color: var(--bg-elevated);
-  --mat-standard-button-toggle-text-color: var(--text-soft);
+  --mat-standard-button-toggle-text-color: var(--text-secondary);
   --mat-standard-button-toggle-selected-state-background-color: var(--color-primary);
-  --mat-standard-button-toggle-selected-state-text-color: var(--text-primary);
+  --mat-standard-button-toggle-selected-state-text-color: var(--text-on-accent);
   --mat-standard-button-toggle-divider-color: var(--border-default);
   --mat-standard-button-toggle-hover-state-layer-opacity: 0.06;
   --mat-standard-button-toggle-focus-state-layer-opacity: 0.1;
@@ -590,7 +672,7 @@ mat-dialog-actions {
 }
 
 .dash-toggle .mat-button-toggle-checked .mat-button-toggle-label-content {
-  color: var(--text-primary);
+  color: var(--text-on-accent);
 }
 
 .dash-btn-apply:disabled {

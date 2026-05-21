@@ -37,7 +37,7 @@
 
 .kpi-value.loss,
 .loss {
-  color: #ef5350;
+  color: var(--color-error-light);
 }
 
 /* ---- Seções ---- */

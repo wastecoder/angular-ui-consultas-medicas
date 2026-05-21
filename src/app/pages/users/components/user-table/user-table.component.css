@@ -24,11 +24,11 @@
 }
 
 .status-badge.is-ativo {
-  background-color: #e6f4ea;
-  color: #1e7d32;
+  background-color: var(--badge-active-bg);
+  color: var(--badge-active-text);
 }
 
 .status-badge.is-inativo {
-  background-color: #f1f3f4;
-  color: #5f6368;
+  background-color: var(--badge-inactive-bg);
+  color: var(--badge-inactive-text);
 }

@@ -44,18 +44,18 @@
 }
 
 .chip-status {
-  background-color: rgba(25, 118, 210, 0.15);
-  border-color: rgba(25, 118, 210, 0.4);
+  background-color: rgba(var(--color-primary-rgb), 0.15);
+  border-color: rgba(var(--color-primary-rgb), 0.4);
 }
 
 .chip-username {
-  background-color: rgba(0, 188, 212, 0.15);
-  border-color: rgba(0, 188, 212, 0.4);
+  background-color: rgba(var(--color-info-rgb), 0.15);
+  border-color: rgba(var(--color-info-rgb), 0.4);
 }
 
 .chip-funcao {
-  background-color: rgba(255, 152, 0, 0.15);
-  border-color: rgba(255, 152, 0, 0.4);
+  background-color: rgba(var(--color-warning-rgb), 0.15);
+  border-color: rgba(var(--color-warning-rgb), 0.4);
 }
 
 .chip-x {
@@ -73,7 +73,7 @@
 }
 
 .chip-x:hover {
-  background-color: rgba(255, 255, 255, 0.15);
+  background-color: rgba(var(--overlay-rgb), 0.15);
   color: var(--text-primary);
 }
 

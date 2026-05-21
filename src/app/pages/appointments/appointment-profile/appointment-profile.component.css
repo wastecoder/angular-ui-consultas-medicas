@@ -28,7 +28,7 @@
   width: 72px;
   height: 72px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--color-primary), #0d47a1);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -66,21 +66,21 @@
 }
 
 .status-badge.status-agendada {
-  background-color: rgba(25, 118, 210, 0.15);
+  background-color: rgba(var(--color-primary-rgb), 0.15);
   color: var(--color-primary);
-  border-color: rgba(25, 118, 210, 0.4);
+  border-color: rgba(var(--color-primary-rgb), 0.4);
 }
 
 .status-badge.status-realizada {
-  background-color: rgba(76, 175, 80, 0.15);
+  background-color: rgba(var(--color-success-rgb), 0.15);
   color: var(--color-success);
-  border-color: rgba(76, 175, 80, 0.4);
+  border-color: rgba(var(--color-success-rgb), 0.4);
 }
 
 .status-badge.status-cancelada {
-  background-color: rgba(244, 67, 54, 0.15);
+  background-color: rgba(var(--color-error-rgb), 0.15);
   color: var(--color-error);
-  border-color: rgba(244, 67, 54, 0.4);
+  border-color: rgba(var(--color-error-rgb), 0.4);
 }
 
 .divider {
