@@ -35,6 +35,7 @@ import {
 
 import { PageResponse } from '@shared/models/pagination.model';
 import { SnackbarService } from '@shared/services/snackbar.service';
+import { ThemeService } from '@shared/services/theme.service';
 import {
   STATUS_CONSULTA_LABEL,
   StatusConsulta,
@@ -102,6 +103,7 @@ export class OperationalDashboardComponent implements OnInit {
   private readonly service = inject(RelatorioOperacionalService);
   private readonly snackbar = inject(SnackbarService);
   private readonly fileDownload = inject(FileDownloadService);
+  private readonly theme = inject(ThemeService);
 
   readonly pageSize = 5;
   readonly pageSizeOptions = [5, 10, 20];
@@ -139,27 +141,33 @@ export class OperationalDashboardComponent implements OnInit {
   readonly pendentesColumns = ['data', 'medico', 'paciente'];
   readonly semAgendamentoColumns = ['nome', 'especialidade'];
 
-  readonly doughnutOptions: ChartConfiguration<'doughnut'>['options'] = {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-      legend: { position: 'right', labels: { color: '#FFF' } },
-    },
-  };
-
-  readonly barOptions: ChartConfiguration<'bar'>['options'] = {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: { legend: { display: false } },
-    scales: {
-      x: { ticks: { color: '#FFF' }, grid: { color: '#333' } },
-      y: {
-        ticks: { color: '#FFF', stepSize: 1 },
-        grid: { color: '#333' },
-        beginAtZero: true,
+  readonly doughnutOptions = computed<ChartConfiguration<'doughnut'>['options']>(() => {
+    const c = this.theme.chartColors();
+    return {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'right', labels: { color: c.text } },
       },
-    },
-  };
+    };
+  });
+
+  readonly barOptions = computed<ChartConfiguration<'bar'>['options']>(() => {
+    const c = this.theme.chartColors();
+    return {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { color: c.text }, grid: { color: c.grid } },
+        y: {
+          ticks: { color: c.text, stepSize: 1 },
+          grid: { color: c.grid },
+          beginAtZero: true,
+        },
+      },
+    };
+  });
 
   hojeChart = computed<ChartData<'doughnut', number[], string>>(() => {
     const items = this.hojePage()?.content ?? [];

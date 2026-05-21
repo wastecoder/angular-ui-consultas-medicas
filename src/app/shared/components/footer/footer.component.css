@@ -1,4 +1,5 @@
 .app-footer {
+  position: relative;
   background-color: var(--bg-elevated);
   border-top: 1px solid var(--border-default);
   padding: 16px 24px;
@@ -46,4 +47,31 @@
 .socials a:hover {
   color: var(--text-primary);
   background-color: var(--border-default);
+}
+
+.theme-toggle {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  background-color: transparent;
+  color: var(--text-secondary);
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--text-primary);
+  background-color: var(--border-default);
+}
+
+.theme-toggle .material-icons {
+  font-size: 20px;
 }

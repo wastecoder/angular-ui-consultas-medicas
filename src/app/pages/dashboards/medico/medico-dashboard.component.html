@@ -56,7 +56,7 @@
             baseChart
             type="doughnut"
             [data]="especialidadeChart()"
-            [options]="doughnutOptions"
+            [options]="doughnutOptions()"
           ></canvas>
         } @else {
           <div class="empty">Sem médicos cadastrados por especialidade.</div>
@@ -139,7 +139,7 @@
             baseChart
             type="bar"
             [data]="topConsultasRealizadasChart()"
-            [options]="barHorizontalOptions"
+            [options]="barHorizontalOptions()"
           ></canvas>
         } @else {
           <div class="empty">Sem consultas realizadas registradas.</div>
@@ -245,7 +245,7 @@
             baseChart
             type="bar"
             [data]="rankingMesChart()"
-            [options]="barHorizontalOptions"
+            [options]="barHorizontalOptions()"
           ></canvas>
         } @else {
           <div class="empty">
@@ -315,7 +315,7 @@
             baseChart
             type="bar"
             [data]="topFaturamentoChart()"
-            [options]="barHorizontalBRLOptions"
+            [options]="barHorizontalBRLOptions()"
           ></canvas>
         } @else {
           <div class="empty">Sem faturamento por médico.</div>

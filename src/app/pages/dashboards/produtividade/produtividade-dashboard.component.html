@@ -196,7 +196,7 @@
             baseChart
             type="bar"
             [data]="consultasPorMesChart()"
-            [options]="barOptions"
+            [options]="barOptions()"
           ></canvas>
         } @else {
           <div class="empty">Sem dados para o status selecionado.</div>

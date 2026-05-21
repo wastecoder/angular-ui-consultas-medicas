@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+
+import { ThemeService } from '@shared/services/theme.service';
 
 @Component({
   selector: 'app-footer',
@@ -7,5 +9,5 @@ import { Component } from '@angular/core';
   styleUrl: './footer.component.css'
 })
 export class FooterComponent {
-
+  protected readonly theme = inject(ThemeService);
 }

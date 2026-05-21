@@ -57,7 +57,7 @@
             baseChart
             type="doughnut"
             [data]="hojeChart()"
-            [options]="doughnutOptions"
+            [options]="doughnutOptions()"
           ></canvas>
         } @else {
           <div class="empty">Sem consultas hoje.</div>
@@ -137,7 +137,7 @@
             baseChart
             type="bar"
             [data]="proximos7Chart()"
-            [options]="barOptions"
+            [options]="barOptions()"
           ></canvas>
         } @else {
           <div class="empty">Sem consultas nos próximos 7 dias.</div>

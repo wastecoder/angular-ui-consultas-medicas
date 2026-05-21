@@ -161,7 +161,7 @@
             baseChart
             type="bar"
             [data]="faturamentoVsPerdaChart()"
-            [options]="barOptions"
+            [options]="barOptions()"
           ></canvas>
         } @else {
           <div class="empty">Sem dados de faturamento ou perda.</div>
@@ -204,7 +204,7 @@
             baseChart
             type="doughnut"
             [data]="especialidadeChart()"
-            [options]="doughnutOptions"
+            [options]="doughnutOptions()"
           ></canvas>
         } @else {
           <div class="empty">Sem faturamento por especialidade.</div>
@@ -282,7 +282,7 @@
             baseChart
             type="bar"
             [data]="topMedicosChart()"
-            [options]="barHorizontalOptions"
+            [options]="barHorizontalOptions()"
           ></canvas>
         } @else {
           <div class="empty">Sem faturamento por médico.</div>

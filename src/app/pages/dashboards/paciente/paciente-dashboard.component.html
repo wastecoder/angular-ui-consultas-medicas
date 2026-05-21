@@ -54,7 +54,7 @@
             baseChart
             type="doughnut"
             [data]="sexoChart()"
-            [options]="doughnutOptions"
+            [options]="doughnutOptions()"
           ></canvas>
         } @else {
           <div class="empty">Sem pacientes cadastrados.</div>
@@ -132,7 +132,7 @@
             baseChart
             type="bar"
             [data]="faixaEtariaChart()"
-            [options]="barOptions"
+            [options]="barOptions()"
           ></canvas>
         } @else {
           <div class="empty">Sem pacientes para agrupar por faixa etária.</div>
@@ -234,7 +234,7 @@
             baseChart
             type="bar"
             [data]="topMaisConsultasChart()"
-            [options]="barHorizontalOptions"
+            [options]="barHorizontalOptions()"
           ></canvas>
         } @else {
           <div class="empty">Sem consultas no período selecionado.</div>
@@ -305,7 +305,7 @@
             baseChart
             type="bar"
             [data]="topCancelamentosChart()"
-            [options]="barHorizontalOptions"
+            [options]="barHorizontalOptions()"
           ></canvas>
         } @else {
           <div class="empty">Sem cancelamentos registrados.</div>

@@ -39,6 +39,7 @@ import {
   StatusConsulta,
 } from '@pages/appointments/appointment.constants';
 import { RelatorioProdutividadeService } from '@services/apis/relatorio-produtividade/relatorio-produtividade.service';
+import { ThemeService } from '@shared/services/theme.service';
 import {
   ConsultasPorMesProdutividade,
   MediaConsultas,
@@ -94,6 +95,7 @@ export class ProdutividadeDashboardComponent implements OnInit {
   private readonly service = inject(RelatorioProdutividadeService);
   private readonly snackbar = inject(SnackbarService);
   private readonly fileDownload = inject(FileDownloadService);
+  private readonly theme = inject(ThemeService);
 
   readonly pageSize = 5;
   readonly pageSizeOptions = [5, 10, 20];
@@ -136,19 +138,22 @@ export class ProdutividadeDashboardComponent implements OnInit {
     };
   });
 
-  readonly barOptions: ChartConfiguration<'bar'>['options'] = {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: { legend: { display: false } },
-    scales: {
-      x: { ticks: { color: '#FFF' }, grid: { color: '#333' } },
-      y: {
-        ticks: { color: '#FFF', stepSize: 1 },
-        grid: { color: '#333' },
-        beginAtZero: true,
+  readonly barOptions = computed<ChartConfiguration<'bar'>['options']>(() => {
+    const c = this.theme.chartColors();
+    return {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { color: c.text }, grid: { color: c.grid } },
+        y: {
+          ticks: { color: c.text, stepSize: 1 },
+          grid: { color: c.grid },
+          beginAtZero: true,
+        },
       },
-    },
-  };
+    };
+  });
 
   ngOnInit(): void {
     this.loadKpis();

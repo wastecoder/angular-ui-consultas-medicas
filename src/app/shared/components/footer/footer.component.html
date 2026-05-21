@@ -5,6 +5,17 @@
     &copy; 2025
   </p>
 
+  <button
+    type="button"
+    class="theme-toggle"
+    (click)="theme.toggle()"
+    [attr.aria-label]="theme.theme() === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro'"
+    [attr.title]="theme.theme() === 'dark' ? 'Tema claro' : 'Tema escuro'">
+    <span class="material-icons" aria-hidden="true">
+      {{ theme.theme() === 'dark' ? 'light_mode' : 'dark_mode' }}
+    </span>
+  </button>
+
   <ul class="socials">
     <li>
       <a href="https://github.com/wastecoder" target="_blank" rel="noopener" aria-label="GitHub">

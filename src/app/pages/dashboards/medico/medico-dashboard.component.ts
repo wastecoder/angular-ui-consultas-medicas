@@ -37,6 +37,7 @@ import { PageResponse } from '@shared/models/pagination.model';
 import { FormatoExportacao } from '@shared/models/formato-exportacao';
 import { SnackbarService } from '@shared/services/snackbar.service';
 import { FileDownloadService } from '@shared/services/file-download.service';
+import { ThemeService } from '@shared/services/theme.service';
 import { RelatorioMedicoService } from '@services/apis/relatorio-medico/relatorio-medico.service';
 import {
   ConsultasRealizadasPorMedico,
@@ -106,6 +107,7 @@ export class MedicoDashboardComponent implements OnInit {
   private readonly service = inject(RelatorioMedicoService);
   private readonly snackbar = inject(SnackbarService);
   private readonly fileDownload = inject(FileDownloadService);
+  private readonly theme = inject(ThemeService);
 
   readonly pageSize = 5;
   readonly pageSizeOptions = [5, 10, 20];
@@ -180,50 +182,59 @@ export class MedicoDashboardComponent implements OnInit {
   );
 
   // ---- Chart options ----
-  readonly doughnutOptions: ChartConfiguration<'doughnut'>['options'] = {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-      legend: { position: 'right', labels: { color: '#FFF' } },
-    },
-  };
-
-  readonly barHorizontalOptions: ChartConfiguration<'bar'>['options'] = {
-    indexAxis: 'y',
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: { legend: { display: false } },
-    scales: {
-      x: {
-        ticks: { color: '#FFF', stepSize: 1 },
-        grid: { color: '#333' },
-        beginAtZero: true,
+  readonly doughnutOptions = computed<ChartConfiguration<'doughnut'>['options']>(() => {
+    const c = this.theme.chartColors();
+    return {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'right', labels: { color: c.text } },
       },
-      y: { ticks: { color: '#FFF' }, grid: { color: '#333' } },
-    },
-  };
+    };
+  });
 
-  readonly barHorizontalBRLOptions: ChartConfiguration<'bar'>['options'] = {
-    indexAxis: 'y',
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-      legend: { display: false },
-      tooltip: {
-        callbacks: {
-          label: (ctx) => this.formatBRL(Number(ctx.parsed.x ?? 0)),
+  readonly barHorizontalOptions = computed<ChartConfiguration<'bar'>['options']>(() => {
+    const c = this.theme.chartColors();
+    return {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: {
+          ticks: { color: c.text, stepSize: 1 },
+          grid: { color: c.grid },
+          beginAtZero: true,
+        },
+        y: { ticks: { color: c.text }, grid: { color: c.grid } },
+      },
+    };
+  });
+
+  readonly barHorizontalBRLOptions = computed<ChartConfiguration<'bar'>['options']>(() => {
+    const c = this.theme.chartColors();
+    return {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: (ctx) => this.formatBRL(Number(ctx.parsed.x ?? 0)),
+          },
         },
       },
-    },
-    scales: {
-      x: {
-        ticks: { color: '#FFF' },
-        grid: { color: '#333' },
-        beginAtZero: true,
+      scales: {
+        x: {
+          ticks: { color: c.text },
+          grid: { color: c.grid },
+          beginAtZero: true,
+        },
+        y: { ticks: { color: c.text }, grid: { color: c.grid } },
       },
-      y: { ticks: { color: '#FFF' }, grid: { color: '#333' } },
-    },
-  };
+    };
+  });
 
   // ---- Chart data ----
   especialidadeChart = computed<ChartData<'doughnut', number[], string>>(() => {

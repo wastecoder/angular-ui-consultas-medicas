@@ -51,7 +51,7 @@
             baseChart
             type="doughnut"
             [data]="statusChart()"
-            [options]="doughnutOptions"
+            [options]="doughnutOptions()"
           ></canvas>
         } @else {
           <div class="empty">Sem consultas registradas.</div>
@@ -94,7 +94,7 @@
             baseChart
             type="bar"
             [data]="porMesChart()"
-            [options]="barOptions"
+            [options]="barOptions()"
           ></canvas>
         } @else {
           <div class="empty">Sem consultas por mês.</div>
@@ -151,7 +151,7 @@
             baseChart
             type="bar"
             [data]="porAnoChart()"
-            [options]="barOptions"
+            [options]="barOptions()"
           ></canvas>
         } @else {
           <div class="empty">Sem consultas por ano.</div>
@@ -208,7 +208,7 @@
             baseChart
             type="bar"
             [data]="porEspecialidadeChart()"
-            [options]="barHorizontalOptions"
+            [options]="barHorizontalOptions()"
           ></canvas>
         } @else {
           <div class="empty">Sem consultas por especialidade.</div>
