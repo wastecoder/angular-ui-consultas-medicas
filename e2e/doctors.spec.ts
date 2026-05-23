@@ -118,7 +118,8 @@ test.describe('Médicos', () => {
     await page.route(/\/medicos\/ativar\/1/, (route) => json(route, {}));
 
     await page.goto('/doctors/1/profile');
-    await page.getByRole('button', { name: 'Ativar' }).click();
+    // `exact: true` evita conflito com o botao "Ativar tema escuro" do footer.
+    await page.getByRole('button', { name: 'Ativar', exact: true }).click();
     await page.getByRole('button', { name: 'Sim, ativar' }).click();
 
     await expect(page.getByText(/ativado com sucesso/i)).toBeVisible();
