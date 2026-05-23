@@ -1,67 +1,113 @@
 # Consultas Médicas — Front-end Angular
 
-Front-end do sistema de gestão de consultas médicas. Permite autenticação por JWT, gestão de médicos (CRUD, filtros, ativar/inativar/excluir) e está preparado para crescer com módulos de pacientes, consultas e relatórios. Consome a API Spring Boot do projeto irmão [`spring-api-consultas-medicas`](https://github.com/wastecoder/spring-api-consultas-medicas).
+Single-page application em **Angular 19** para a gestão de uma clínica: autenticação
+por JWT, controle de acesso por perfil, CRUD de médicos, pacientes, consultas e
+usuários, e seis dashboards gerenciais. Consome a API Spring Boot do projeto irmão.
+
+A API back-end vive em repositório separado:
+[spring-api-consultas-medicas](https://github.com/wastecoder/spring-api-consultas-medicas).
+
+> 📚 **Documentação completa em [`doc/`](doc/)** — comece pelo [índice da documentação](doc/README.md).
 
 
-## Stack
-- Angular 19 (standalone, sem `AppModule`) com `strictTemplates`
-- Angular Material (tema azure-blue) + Bootstrap 5
-- ngx-mask para máscaras de input
-- `jwt-decode` para leitura de claims do token
-- TypeScript 5.7 em modo estrito
+## Sobre o projeto
+
+A aplicação atende quatro perfis de usuário — **ADMIN**, **RECEPCIONISTA**, **MEDICO**
+e **PACIENTE**. A interface se adapta ao perfil de quem está logado: rotas, itens de
+menu e botões aparecem conforme as permissões lidas do JWT.
+
+Principais recursos:
+
+- Autenticação JWT com refresh token automático e opção "lembrar-me".
+- CRUD de médicos, pacientes, consultas e usuários, com paginação e filtros server-side.
+- Controle de acesso por perfil nas rotas (`roleGuard`) e na interface (`*appHasRole`).
+- Seis dashboards gerenciais com gráficos (Chart.js) e exportação em CSV/PDF.
+- Tema claro/escuro, barra de progresso global e notificações padronizadas.
 
 
-## Pré-requisitos
-- Node.js 20+ e npm
-- Back-end Spring `spring-api-consultas-medicas` rodando em `http://localhost:8080`
-  - Repositório: https://github.com/wastecoder/spring-api-consultas-medicas
-  - Siga o README do back para subir a API + Postgres (Docker ou IntelliJ).
+## Estrutura da aplicação
+
+```mermaid
+flowchart TD
+    Browser(["Navegador"]) --> SPA["SPA Angular 19"]
+    SPA --> Blank["LayoutBlank — sem navbar"]
+    SPA --> Full["LayoutFull — navbar + footer"]
+    Blank --> Auth["Login · Cadastro · Recuperar senha"]
+    Full --> Guards{"authGuard + roleGuard"}
+    Guards --> Feat["Médicos · Pacientes · Consultas · Usuários · Dashboards · Perfil"]
+    SPA -.->|"anexa Bearer e renova o token"| API[("API Spring :8080")]
+```
 
 
 ## Como rodar
+
+**Pré-requisitos:** Node.js 20+ e npm; o back-end Spring rodando em
+`http://localhost:8080` (veja o [README do back](https://github.com/wastecoder/spring-api-consultas-medicas)).
 
 ```bash
 npm install
 npm start
 ```
 
-A aplicação sobe em `http://localhost:4200`. Para o primeiro login use a conta padrão (definida no `.env` do back-end):
+A aplicação sobe em `http://localhost:4200`. Para o primeiro acesso, use a conta
+padrão criada pelo back-end:
 
 - Usuário: `admin`
 - Senha: `123456`
 
+Setup detalhado, scripts e variáveis de ambiente em [doc/DEVELOPMENT.md](doc/DEVELOPMENT.md).
 
-## Scripts
 
-| Comando | O que faz |
+## Telas
+
+| Área | Rota base | Documentação |
+|---|---|---|
+| Autenticação (login, cadastro, recuperação de senha) | `/login`, `/signup`, `/forgot-password` | [doc/SECURITY.md](doc/SECURITY.md) |
+| Médicos, Pacientes, Consultas, Usuários | `/doctors`, `/patients`, `/appointments`, `/users` | [doc/FEATURES.md](doc/FEATURES.md) |
+| Dashboards gerenciais (6) | `/dashboards/*` | [doc/DASHBOARDS.md](doc/DASHBOARDS.md) |
+
+
+## Arquitetura
+
+SPA standalone (sem `AppModule`), orientada a rotas: dois layouts (`LayoutFull` e
+`LayoutBlank`), todas as páginas em lazy loading, uma camada de serviços isolando o
+HTTP e uma pasta `shared/` de componentes e serviços reutilizáveis. Visão completa —
+pastas, fluxos e decisões — em [doc/ARCHITECTURE.md](doc/ARCHITECTURE.md) e nos
+[ADRs](doc/adr/).
+
+
+## Segurança
+
+Autenticação **JWT** stateless: o token é guardado em `localStorage` ou
+`sessionStorage` conforme o "lembrar-me", anexado a cada requisição por um interceptor
+e renovado de forma transparente via refresh token. O acesso é controlado por perfil
+nas rotas e na interface. Detalhes em [doc/SECURITY.md](doc/SECURITY.md).
+
+
+## Tecnologias
+
+| Camada | Bibliotecas |
 |---|---|
-| `npm start` | Servidor de desenvolvimento em `http://localhost:4200` |
-| `npm run build` | Build de produção em `dist/angular-consultas-medicas/` |
-| `npm run watch` | Build de desenvolvimento em watch mode |
-| `npm test` | Executa Karma + Jasmine (sem testes reais ainda) |
+| Linguagem / framework | TypeScript 5.7 (estrito), Angular 19.2 (standalone) |
+| UI | Angular Material (tema azure-blue), Bootstrap 5 (utilitários), Material Icons / Font Awesome |
+| Formulários | Reactive Forms, ngx-mask |
+| Gráficos | Chart.js + ng2-charts |
+| Datas | date-fns + Material date-fns adapter (locale pt-BR) |
+| Autenticação | jwt-decode |
+| Testes | Jest (unitário), Playwright (E2E) |
+| Build / CI | Angular CLI, GitHub Actions |
 
 
-## Estrutura de pastas
+## Documentação
 
-```
-src/app/
-├── pages/         # Telas por feature (home, login, logout, doctors/*)
-├── services/      # Clientes HTTP (apis/auth, apis/doctor)
-├── shared/        # Componentes, diretivas e serviços reutilizáveis
-├── guards/        # authGuard, roleGuard
-├── layouts/       # LayoutFullComponent (navbar + footer) e LayoutBlankComponent
-└── app.routes.ts  # Roteamento aninhado em dois layouts
-```
-
-Use os path aliases definidos em `tsconfig.json` em vez de `../../..`: `@pages`, `@shared`, `@services`, `@guards`, `@env`.
-
-
-## Funcionalidades implementadas
-- Login com persistência em `localStorage` ("lembrar-me") ou `sessionStorage`
-- Interceptor HTTP que anexa `Authorization: Bearer …` e redireciona em 401/403
-- CRUD completo do módulo de Médicos (paginação server-side, ordenação, filtros)
-- Ativar / inativar / excluir médico com diálogo de confirmação
-- RBAC: botões e rotas conforme a função do JWT (ADMIN / RECEPCIONISTA / MEDICO / PACIENTE)
-- Feedback global de loading (`MatProgressBar`) e notificações via `SnackbarService`
-
-Outros módulos (Pacientes, Consultas, Relatórios) ainda não estão no front — eles existem no back e serão consumidos em fases futuras.
+| Documento | Conteúdo |
+|---|---|
+| [doc/README.md](doc/README.md) | Índice da documentação e guia de navegação |
+| [doc/ARCHITECTURE.md](doc/ARCHITECTURE.md) | Estrutura, layouts, roteamento, serviços e tema |
+| [doc/FEATURES.md](doc/FEATURES.md) | Telas por domínio e matriz de permissões |
+| [doc/SECURITY.md](doc/SECURITY.md) | Autenticação, interceptor, guards e papéis |
+| [doc/DASHBOARDS.md](doc/DASHBOARDS.md) | Os seis dashboards e exportação |
+| [doc/DEVELOPMENT.md](doc/DEVELOPMENT.md) | Setup local, scripts, ambientes e CI |
+| [doc/DEPLOY.md](doc/DEPLOY.md) | Build de produção e alvos de deploy |
+| [doc/TESTS.md](doc/TESTS.md) | Estratégia e execução de testes |
+| [doc/adr/](doc/adr/) | Architecture Decision Records |
